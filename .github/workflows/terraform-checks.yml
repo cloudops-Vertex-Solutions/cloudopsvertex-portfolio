@@ -1,16 +1,17 @@
 name: Terraform checks
 
 on:
-  pull_request:
   push:
     branches: [main]
+  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   validate-and-scan:
-    name: Format, validate and scan
+    name: Format, validate and security scan
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -21,16 +22,18 @@ jobs:
         with:
           terraform_version: 1.7.5
 
-      - name: Terraform format
+      - name: Check Terraform formatting
         run: terraform fmt -check -recursive
 
-      - name: Terraform init (no backend)
-        run: terraform -chdir=01-aws-terraform init -backend=false
+      - name: Initialise AWS Terraform project
+        working-directory: 01-aws-terraform
+        run: terraform init -backend=false
 
-      - name: Terraform validate
-        run: terraform -chdir=01-aws-terraform validate
+      - name: Validate AWS Terraform project
+        working-directory: 01-aws-terraform
+        run: terraform validate
 
-      - name: Checkov scan
+      - name: Scan AWS Terraform project with Checkov
         uses: bridgecrewio/checkov-action@v12
         with:
           directory: 01-aws-terraform
