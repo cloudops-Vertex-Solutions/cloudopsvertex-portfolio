@@ -17,3 +17,5 @@ output "optional_instance_id" {
   description = "EC2 instance ID, or null when instance creation is disabled."
   value       = try(aws_instance.demo[0].id, null)
 }
+
+

@@ -6,10 +6,12 @@ resource "aws_vpc" "this" {
   tags = { Name = "${var.environment}-vpc" }
 }
 
+
 resource "aws_internet_gateway" "this" {
   vpc_id = aws_vpc.this.id
   tags   = { Name = "${var.environment}-igw" }
 }
+
 
 resource "aws_subnet" "public" {
   vpc_id                  = aws_vpc.this.id
@@ -86,3 +88,5 @@ resource "aws_instance" "demo" {
 
   tags = { Name = "${var.environment}-demo-instance" }
 }
+
+

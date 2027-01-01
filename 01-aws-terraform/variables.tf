@@ -22,6 +22,8 @@ variable "public_subnet_cidr" {
   default     = "10.20.1.0/24"
 }
 
+
+
 variable "private_subnet_cidr" {
   description = "CIDR range for the private subnet."
   type        = string
