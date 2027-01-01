@@ -1,0 +1,75 @@
+---
+- name: Configure a basic Linux operations baseline
+  hosts: linux
+  become: true
+  gather_facts: true
+
+  vars:
+    operations_user: cloudops
+    baseline_packages:
+      - curl
+      - vim
+      - unzip
+      - chrony
+
+  tasks:
+    - name: Verify supported operating system family
+      ansible.builtin.assert:
+        that:
+          - ansible_os_family == "Debian"
+        fail_msg: "This demonstration playbook currently supports Debian/Ubuntu hosts only."
+
+    - name: Refresh apt package metadata and upgrade installed packages
+      ansible.builtin.apt:
+        update_cache: true
+        upgrade: safe
+        cache_valid_time: 3600
+
+    - name: Install baseline packages
+      ansible.builtin.apt:
+        name: "{{ baseline_packages }}"
+        state: present
+
+    - name: Create dedicated operations user
+      ansible.builtin.user:
+        name: "{{ operations_user }}"
+        comment: "Managed by Ansible"
+        shell: /bin/bash
+        create_home: true
+        state: present
+
+    - name: Ensure chrony is enabled and running
+      ansible.builtin.service:
+        name: chrony
+        enabled: true
+        state: started
+
+    - name: Install Nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+
+    - name: Deploy a simple health-check page
+      ansible.builtin.copy:
+        dest: /var/www/html/index.html
+        owner: root
+        group: root
+        mode: "0644"
+        content: |
+          <!doctype html>
+          <html lang="en">
+          <head><meta charset="utf-8"><title>CloudOpsVertex demo</title></head>
+          <body><h1>CloudOpsVertex Solutions</h1><p>Nginx is running.</p></body>
+          </html>
+      notify: Validate and reload Nginx
+
+    - name: Ensure Nginx is enabled and running
+      ansible.builtin.service:
+        name: nginx
+        enabled: true
+        state: started
+
+  handlers:
+    - name: Validate configuration and reload Nginx
+      ansible.builtin.command: nginx -t && systemctl reload nginx
+      changed_when: true
