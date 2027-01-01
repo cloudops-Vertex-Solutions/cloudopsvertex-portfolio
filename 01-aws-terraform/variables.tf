@@ -24,6 +24,8 @@ variable "public_subnet_cidr" {
 
 
 
+
+
 variable "private_subnet_cidr" {
   description = "CIDR range for the private subnet."
   type        = string
