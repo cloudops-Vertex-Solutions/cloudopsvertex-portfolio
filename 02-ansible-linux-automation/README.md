@@ -1,3 +1,13 @@
+Copyright © 2027 CloudOpsVertex Solutions.
+
+All rights reserved.
+
+This repository is published for portfolio and
+demonstration purposes. No permission is granted
+to commercially reuse, redistribute or modify
+the code without prior written consent.
+
+
 # Linux Baseline Automation with Ansible
 
 A demonstration playbook for repeatable Ubuntu/Debian server maintenance: package updates, baseline packages, a managed operations user and Nginx deployment.

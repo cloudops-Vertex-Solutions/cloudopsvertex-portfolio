@@ -1,3 +1,12 @@
+Copyright © 2027 CloudOpsVertex Solutions.
+
+All rights reserved.
+
+This repository is published for portfolio and
+demonstration purposes. No permission is granted
+to commercially reuse, redistribute or modify
+the code without prior written consent.
+
 # AWS VPC Foundation with Terraform
 
 A small, reusable starting point for an AWS network: VPC, public and private subnets, internet gateway, public route table and a security group. EC2 creation is optional and disabled by default.

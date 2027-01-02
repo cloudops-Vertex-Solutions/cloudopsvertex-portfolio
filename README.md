@@ -1,5 +1,14 @@
 # CloudOpsVertex Solutions — Engineering Portfolio
 
+Copyright © 2027 CloudOpsVertex Solutions.
+
+All rights reserved.
+
+This repository is published for portfolio and
+demonstration purposes. No permission is granted
+to commercially reuse, redistribute or modify
+the code without prior written consent.
+
 **Engineering Reliable Cloud Operations.**
 
 This portfolio demonstrates practical cloud infrastructure, automation and CI/CD engineering through independent, reproducible projects.

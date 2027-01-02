@@ -1,3 +1,12 @@
+Copyright © 2027 CloudOpsVertex Solutions.
+
+All rights reserved.
+
+This repository is published for portfolio and
+demonstration purposes. No permission is granted
+to commercially reuse, redistribute or modify
+the code without prior written consent.
+
 # Secure Terraform CI/CD with GitHub Actions
 
 A reusable workflow example that checks Terraform formatting and syntax, runs Checkov, and runs a static security scan. It deliberately does not authenticate to a cloud account, create a plan or apply infrastructure automatically.
