@@ -6,6 +6,10 @@ resource "aws_vpc" "this" {
   tags = { Name = "${var.environment}-vpc" }
 }
 
+resource "aws_default_security_group" "this" {
+  vpc_id = aws_vpc.this.id
+}
+
 resource "aws_flow_log" "vpc_flow_log" {
   iam_role_arn    = "arn:aws:iam::123456789012:role/my-service-role"
   log_destination = "arn:aws:logs:us-east-1:123456789012:log-group:/aws/vpc/flow-logs"
@@ -21,7 +25,7 @@ resource "aws_internet_gateway" "this" {
 resource "aws_subnet" "public" {
   vpc_id                  = aws_vpc.this.id
   cidr_block              = var.public_subnet_cidr
-  map_public_ip_on_launch = true
+  map_public_ip_on_launch = false
   availability_zone       = data.aws_availability_zones.available.names[0]
   tags                    = { Name = "${var.environment}-public-subnet" }
 }
