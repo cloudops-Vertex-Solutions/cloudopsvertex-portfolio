@@ -7,8 +7,8 @@ resource "aws_vpc" "this" {
 }
 
 resource "aws_flow_log" "vpc_flow_log" {
-  iam_role_arn    = aws_iam_role.example.arn
-  log_destination = aws_cloudwatch_log_group.example.arn
+  iam_role_arn    = "arn:aws:iam::123456789012:role/my-service-role"
+  log_destination = "arn:aws:logs:us-east-1:123456789012:log-group:/aws/vpc/flow-logs"
   traffic_type    = "ALL"
   vpc_id          = aws_vpc.this.id
 }
