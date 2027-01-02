@@ -18,7 +18,6 @@ resource "aws_internet_gateway" "this" {
   tags   = { Name = "${var.environment}-igw" }
 }
 
-
 resource "aws_subnet" "public" {
   vpc_id                  = aws_vpc.this.id
   cidr_block              = var.public_subnet_cidr
@@ -79,7 +78,7 @@ resource "aws_instance" "demo" {
   subnet_id                   = aws_subnet.public.id
   vpc_security_group_ids      = [aws_security_group.instance.id]
   associate_public_ip_address = false
-  iam_instance_profile        = aws_iam_instance_profile.app.name
+  iam_instance_profile = aws_iam_instance_profile.app.name
 
   metadata_options {
     http_endpoint = "enabled"
