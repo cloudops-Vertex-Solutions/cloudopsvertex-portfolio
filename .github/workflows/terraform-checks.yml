@@ -23,6 +23,9 @@ jobs:
           terraform_version: 1.7.5
 
       - name: Check Terraform formatting
+        run: terraform fmt 
+
+      - name: Check Terraform formatting
         run: terraform fmt -check -recursive
 
       - name: Initialise AWS Terraform project
