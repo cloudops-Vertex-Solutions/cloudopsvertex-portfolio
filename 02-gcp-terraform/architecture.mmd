@@ -1,0 +1,23 @@
+flowchart TB
+    ADMIN["Administrator"] --> IAP["Identity-Aware Proxy"]
+    IAP --> FW["VPC Firewall: IAP SSH only"]
+
+    subgraph GCP["Google Cloud Project"]
+        subgraph VPC["Custom VPC"]
+            subgraph SUBNET["Private Regional Subnet"]
+                VM["Compute Engine VM<br/>No External IP"]
+                SA["Dedicated Workload Service Account"]
+            end
+            ROUTER["Cloud Router"] --> NAT["Cloud NAT"]
+        end
+        LOG["Cloud Logging"]
+        MON["Cloud Monitoring"]
+    end
+
+    INTERNET["External Internet"]
+    FW --> VM
+    VM --> SA
+    SA --> LOG
+    SA --> MON
+    VM --> ROUTER
+    NAT --> INTERNET

@@ -1,0 +1,11 @@
+project_id  = "replace-with-your-gcp-project-id"
+region      = "asia-south1"
+zone        = "asia-south1-a"
+environment = "dev"
+
+network_name = "cov-dev-vpc"
+subnet_name  = "cov-dev-private-subnet"
+subnet_cidr  = "10.20.1.0/24"
+
+machine_type      = "e2-micro"
+boot_disk_size_gb = 20
