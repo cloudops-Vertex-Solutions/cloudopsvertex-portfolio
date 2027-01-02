@@ -6,6 +6,12 @@ resource "aws_vpc" "this" {
   tags = { Name = "${var.environment}-vpc" }
 }
 
+resource "aws_flow_log" "vpc_flow_log" {
+  iam_role_arn    = aws_iam_role.example.arn
+  log_destination = aws_cloudwatch_log_group.example.arn
+  traffic_type    = "ALL"
+  vpc_id          = aws_vpc.this.id
+}
 
 resource "aws_internet_gateway" "this" {
   vpc_id = aws_vpc.this.id
@@ -59,7 +65,7 @@ resource "aws_security_group" "instance" {
     description = "Outbound access"
     from_port   = 0
     to_port     = 0
-    protocol    = "-1"
+    protocol    = "80"
     cidr_blocks = ["0.0.0.0/0"]
   }
 
@@ -72,7 +78,8 @@ resource "aws_instance" "demo" {
   instance_type               = var.instance_type
   subnet_id                   = aws_subnet.public.id
   vpc_security_group_ids      = [aws_security_group.instance.id]
-  associate_public_ip_address = true
+  associate_public_ip_address = false
+  iam_instance_profile = aws_iam_instance_profile.app.name
 
   metadata_options {
     http_endpoint = "enabled"
@@ -89,4 +96,24 @@ resource "aws_instance" "demo" {
   tags = { Name = "${var.environment}-demo-instance" }
 }
 
+data "aws_iam_policy_document" "ec2_assume_role" {
+  statement {
+    effect  = "Allow"
+    actions = ["sts:AssumeRole"]
 
+    principals {
+      type        = "Service"
+      identifiers = ["ec2.amazonaws.com"]
+    }
+  }
+}
+
+resource "aws_iam_role" "app" {
+  name               = "app-ec2-role"
+  assume_role_policy = data.aws_iam_policy_document.ec2_assume_role.json
+}
+
+resource "aws_iam_instance_profile" "app" {
+  name = "app-instance-profile"
+  role = aws_iam_role.app.name
+}
