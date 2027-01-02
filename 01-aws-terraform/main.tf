@@ -78,7 +78,7 @@ resource "aws_instance" "demo" {
   subnet_id                   = aws_subnet.public.id
   vpc_security_group_ids      = [aws_security_group.instance.id]
   associate_public_ip_address = false
-  iam_instance_profile = aws_iam_instance_profile.app.name
+  iam_instance_profile        = aws_iam_instance_profile.app.name
 
   metadata_options {
     http_endpoint = "enabled"
